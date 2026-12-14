@@ -20,7 +20,8 @@ Raw data is **not** committed (see `.gitignore`). Notebooks download what they c
 
 | Dataset | Date downloaded | Version / vintage |
 |---|---|---|
-| | | |
+| Housing units (B25001) | 2026-11-24 | 2022 ACS 5-Year Estimates |
+| SVI | 2026-11-24 | 2022, Florida state-based, tract-level |
 
 ## Licenses
 

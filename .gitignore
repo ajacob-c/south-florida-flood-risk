@@ -17,6 +17,10 @@ data/raw/*
 *.tiff
 *.zip
 
+# Processed outputs (regenerable by running the notebooks)
+data/processed/*
+!data/processed/.gitkeep
+
 # Python
 __pycache__/
 *.pyc

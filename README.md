@@ -56,10 +56,13 @@ cd south-florida-flood-risk
 conda env create -f environment.yml
 conda activate sfl-flood
 cp .env.example .env     # only needed if you want to publish to ArcGIS Online
+nbstripout --install --attributes .gitattributes   # one-time: strips notebook outputs on commit
 jupyter lab
 ```
 
 Run the notebooks in order. Raw downloads are cached in `data/raw/` (git-ignored); small processed outputs land in `data/processed/` and `outputs/`.
+
+Notebook outputs (plots, dataframes, map renders) are stripped automatically on commit via `nbstripout`, so they never land in git history or diffs. This is configured per-clone, not in the repo itself — if you skip the `nbstripout --install` step above, committed notebooks may carry their outputs along.
 
 ### ArcGIS account (optional)
 

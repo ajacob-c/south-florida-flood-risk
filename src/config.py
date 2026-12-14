@@ -17,8 +17,9 @@ WEB_CRS = "EPSG:4326"
 # FEMA NFHL: "Flood Hazard Zones" layer
 NFHL_URL = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query"
 
-# OpenFEMA NFIP claims (v2)
-OPENFEMA_CLAIMS_URL = "https://www.fema.gov/api/open/v2/FimaNfipClaims"
+# OpenFEMA NFIP claims (v3 — v2's FimaNfipClaims was retired; v3 renamed it NfipClaims
+# and replaced the censusTract field with a 12-digit block-group censusGeoid)
+OPENFEMA_CLAIMS_URL = "https://www.fema.gov/api/open/v3/NfipClaims"
 
 # Sea-level-rise screening scenarios (feet above the NAVD88 datum)
 SLR_SCENARIOS_FT = [1, 2, 3]
