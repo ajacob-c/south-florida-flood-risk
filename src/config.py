@@ -6,6 +6,9 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 OUTPUTS = ROOT / "outputs"
 
+# Year of census data
+YEAR = 2023
+
 # County FIPS (state 12 = Florida)
 STATE_FIPS = "12"
 COUNTIES = {"Miami-Dade": "086", "Broward": "011"}
@@ -16,6 +19,8 @@ WEB_CRS = "EPSG:4326"
 
 # FEMA NFHL: "Flood Hazard Zones" layer
 NFHL_URL = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query"
+NFHL_PAGE_SIZE = 250 
+NFHL_MIN_PAGE_SIZE = 10
 
 # OpenFEMA NFIP claims (v3 — v2's FimaNfipClaims was retired; v3 renamed it NfipClaims
 # and replaced the censusTract field with a 12-digit block-group censusGeoid)

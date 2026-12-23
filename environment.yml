@@ -8,6 +8,7 @@ dependencies:
   - rioxarray
   - rasterstats
   - pandas
+  - pyarrow
   - numpy
   - requests
   - matplotlib
