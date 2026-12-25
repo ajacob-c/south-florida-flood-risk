@@ -24,7 +24,7 @@ def get_tracts(year: int = 2023) -> gpd.GeoDataFrame:
 
 
 def fetch_nfhl(
-    bbox: tuple[float, float, float, float], page_size: int = 250, min_page_size: int = 10
+    bbox: tuple[float, float, float, float]
 ) -> gpd.GeoDataFrame:
     """Page through FEMA NFHL flood hazard zones intersecting a lon/lat bbox.
 
@@ -49,7 +49,12 @@ def fetch_nfhl(
         "outSR": "4326",
         "geometryPrecision": 5,
     }
-    frames, offset, current_size = [], 0, page_size
+    page_size = config.NFHL_PAGE_SIZE
+    min_page_size = config.NFHL_MIN_PAGE_SIZE
+    frames = []
+    offset = 0
+    current_size = page_size
+    
     while True:
         r = None
         for attempt in range(3):
@@ -73,13 +78,13 @@ def fetch_nfhl(
         feats = payload.get("features", [])
         if not feats:
             break
-        frames.append(gpd.GeoDataFrame.from_features(feats, crs="EPSG:4326"))
+        frames.append(gpd.GeoDataFrame.from_features(feats, crs=config.WEB_CRS))
         offset += len(feats)
         if len(feats) < current_size and not payload.get("exceededTransferLimit"):
             break
         current_size = page_size
     if not frames:
-        return gpd.GeoDataFrame(columns=["FLD_ZONE", "SFHA_TF", "geometry"], crs="EPSG:4326")
+        return gpd.GeoDataFrame(columns=["FLD_ZONE", "SFHA_TF", "geometry"], crs=config.WEB_CRS)
     return pd.concat(frames, ignore_index=True)
 
 
