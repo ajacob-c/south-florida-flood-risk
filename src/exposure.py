@@ -29,7 +29,9 @@ def add_sfha_share(tracts: gpd.GeoDataFrame, sfha: gpd.GeoDataFrame) -> gpd.GeoD
     out = tracts.copy()
     #computes the whole area of each tract
     out["tract_area"] = out.area
-    geo_flood_area = inter.groupby("GEOID")["a"].sum().rename("sfha_area") 
+    #there could be multiple flood areas in the same tract. sum those up.
+    geo_flood_area = inter.groupby("GEOID")["a"].sum().rename("sfha_area")
+    #merges flood area to out 
     out = out.merge(geo_flood_area, on="GEOID", how="left")
     sfha_area = out["sfha_area"].fillna(0)
     tract_area = out["tract_area"]
