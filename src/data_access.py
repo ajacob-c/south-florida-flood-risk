@@ -88,6 +88,25 @@ def fetch_nfhl(
     return pd.concat(frames, ignore_index=True)
 
 
+def fetch_dem(bbox: tuple[float, float, float, float], resolution: int, dem_path) -> None:
+    """Download a USGS 3DEP DEM covering a lon/lat bbox and save it to `dem_path`.
+
+    No-ops if `dem_path` already exists. Note py3dep.get_dem always returns the
+    DEM in EPSG:5070 (CONUS Albers) regardless of the `crs` passed in to interpret
+    the bbox; src.exposure.add_elevation_shares reprojects tracts to match.
+    """
+    from pathlib import Path
+
+    dem_path = Path(dem_path)
+    if dem_path.exists():
+        return
+
+    import py3dep
+
+    dem = py3dep.get_dem(bbox, resolution=resolution, crs=config.WEB_CRS)
+    dem.rio.to_raster(dem_path)
+
+
 def fetch_nfip_claims(top: int = 1000) -> pd.DataFrame:
     """NFIP claims for both counties, aggregated to claim counts and paid totals per tract."""
     rows = []

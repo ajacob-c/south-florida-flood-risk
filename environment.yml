@@ -3,6 +3,7 @@ channels:
   - conda-forge
 dependencies:
   - python=3.11
+  - libblas=*=*openblas  # pin OpenBLAS: MKL crashes on matplotlib affine transforms on this hardware
   - geopandas
   - rasterio
   - rioxarray
