@@ -33,11 +33,18 @@ DEM_RESOLUTION_M = 30
 
 # Weights (each group sums to 1)
 EXPOSURE_WEIGHTS = {
-    "sfha_share": 0.40,       # FEMA special flood hazard area share
-    "low_elev_share": 0.35,   # share of tract at/below +2 ft
-    "claims_rate": 0.25,      # NFIP claims per 1,000 housing units
+    "sfha_share": 0.6,       # FEMA special flood hazard area share
+    "low_elev_share": 0.4   # share of tract at/below +2 ft
 }
-RISK_WEIGHTS = {"exposure": 0.6, "vulnerability": 0.4}
+HISTORY_WEIGHTS = { "claims_rate": 1.00,      # NFIP claims per 1,000 housing units
+}
+RISK_WEIGHTS = { "exposure": 0.4,
+                 "history" : 0.3,
+                 "vulnerability": 0.3
+}
 
-# Quadrant cutoff on the 0-1 scaled scores
+
+# Quadrant cutoff on the 0-1 scaled scores. Only exposure and vulnerability are
+# split into quadrants (see scoring.label_quadrant) -- history/claims is not an
+# axis, so quadrant membership can disagree with the `risk` score it's near.
 HIGH_THRESHOLD = 0.5

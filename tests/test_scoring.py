@@ -33,10 +33,30 @@ def test_risk_index_and_quadrants():
         "claims_rate": [0.0, 10.0, 10.0, 0.0],
         "svi": [0.0, 1.0, 0.0, 1.0],
     })
-    out = compute_risk_index(df, config.EXPOSURE_WEIGHTS, config.RISK_WEIGHTS)
+    out = compute_risk_index(df, config.EXPOSURE_WEIGHTS, config.RISK_WEIGHTS, config.HISTORY_WEIGHTS)
     assert out["risk"].iloc[1] > out["risk"].iloc[0]
     q = label_quadrant(out)
     assert q.iloc[1] == "High exposure / High vulnerability"
     assert q.iloc[2] == "High exposure / Lower vulnerability"
     assert q.iloc[3] == "Lower exposure / High vulnerability"
     assert q.iloc[0] == "Lower exposure / Lower vulnerability"
+
+
+def test_history_is_scored_separately_from_exposure_and_vulnerability():
+    # Same exposure and vulnerability inputs, only claims history differs.
+    df = pd.DataFrame({
+        "sfha_share": [0.2, 0.2],
+        "low_elev_share": [0.2, 0.2],
+        "claims_rate": [0.0, 100.0],
+        "svi": [0.2, 0.2],
+    })
+    out = compute_risk_index(df, config.EXPOSURE_WEIGHTS, config.RISK_WEIGHTS, config.HISTORY_WEIGHTS)
+    assert out["exposure"].iloc[0] == out["exposure"].iloc[1]
+    assert out["vulnerability"].iloc[0] == out["vulnerability"].iloc[1]
+    assert out["history"].iloc[1] > out["history"].iloc[0]
+    # history moves the combined risk score...
+    assert out["risk"].iloc[1] > out["risk"].iloc[0]
+    # ...but not the quadrant label, which is exposure x vulnerability only
+    # (see label_quadrant's docstring) -- risk and quadrant can disagree.
+    q = label_quadrant(out)
+    assert q.iloc[0] == q.iloc[1]
